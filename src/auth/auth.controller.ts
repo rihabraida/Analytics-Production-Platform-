@@ -1,0 +1,36 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { CreateUserDto } from '../users/dto/create-user.dto';
+import { AuthGuard } from '@nestjs/passport';
+
+@Controller('auth')
+export class AuthController {
+  constructor(private authService: AuthService) {}
+
+  @Post('register')
+  create(@Body() dto: CreateUserDto) {
+    return this.authService.register(dto);
+  }
+
+  @Post('login')
+  @UseGuards(AuthGuard('local'))
+  login(@Request() req) {
+    return this.authService.login(req.user);
+  }
+
+  @Post('me')
+  @UseGuards(AuthGuard('jwt'))
+  me(@Request() req) {
+    return req.user;
+  }
+}
