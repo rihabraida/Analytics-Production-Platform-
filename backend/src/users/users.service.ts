@@ -40,6 +40,7 @@ export class UsersService {
         lastName: dto.lastName,
         email: dto.email,
         password: passwordHash,
+        roleId: dto.roleId,
         phoneNumber: dto.phoneNumber,
       } satisfies NewUser)
       .returning();

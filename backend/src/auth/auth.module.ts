@@ -7,15 +7,20 @@ import { AuthController } from './auth.controller'
 import { LocalStrategy } from './strategies/local.strategy'
 import { JwtStrategy } from './strategies/jwt.strategy'
 import { UsersModule } from '../users/users.module'
+import { DatabaseModule } from '../database/database.module'
 
 @Module({
   imports: [
+    ConfigModule,
     UsersModule,
+    DatabaseModule,
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService): JwtModuleOptions => ({
-        secret: configService.getOrThrow<string>('JWT_SECRET'),
+        secret:
+          configService.get<string>('JWT_SECRET') ??
+          configService.getOrThrow<string>('AUTH_SECRET'),
         signOptions: {
           expiresIn: '15m' as any,  
         },

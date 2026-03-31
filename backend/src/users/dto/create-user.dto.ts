@@ -19,4 +19,8 @@ export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
   phoneNumber: string;
+
+ 
+  @IsNotEmpty()
+  roleId: number;
 }

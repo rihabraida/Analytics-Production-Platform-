@@ -21,4 +21,8 @@ export class UpdateUserDto {
   @MinLength(8)
   @IsOptional()
   password?: string
+
+
+  @IsOptional()
+  roleId?: number
 }
