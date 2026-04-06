@@ -106,7 +106,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
           // NestJS returned 401 → wrong credentials
           if (!res.ok) return null
-
+          console.log("[Auth] Successfully logged in to NestJS", res)
           // Your NestJS response shape:
           // { accessToken: string, user: Omit<User, 'password'> & { roleName: string } }
           const data: {

@@ -57,6 +57,7 @@ let LocalStrategy = class LocalStrategy extends (0, passport_1.PassportStrategy)
         this.usersService = usersService;
     }
     async validate(email, password) {
+        console.log(`[LocalStrategy] Validating user with email: ${email}`);
         const user = await this.usersService.findByEmail(email);
         if (!user)
             throw new common_1.UnauthorizedException('Invalid credentials');
@@ -66,6 +67,7 @@ let LocalStrategy = class LocalStrategy extends (0, passport_1.PassportStrategy)
         if (!user.isActive)
             throw new common_1.UnauthorizedException('Account is disabled');
         const { password: _, ...result } = user;
+        console.log(`[LocalStrategy] User validated successfully:`, result);
         return result;
     }
 };

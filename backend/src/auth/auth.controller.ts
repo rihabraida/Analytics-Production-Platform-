@@ -23,8 +23,10 @@ export class AuthController {
   }
 
   @Post('login')
+  
   @UseGuards(AuthGuard('local'))
   login(@Request() req) {
+    console.log("[AuthController] Login successful, generating JWT for user:", req.user);
     return this.authService.login(req.user);
   }
 

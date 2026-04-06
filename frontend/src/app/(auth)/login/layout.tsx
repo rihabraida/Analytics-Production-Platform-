@@ -14,11 +14,9 @@ export default async function LoginLayout({
   if (session) {
     // If the user is already authenticated, redirect to the dashboard
     // This is a fallback in case middleware misses it
-    if (session.user.roleName === "admin") {
-      redirect("/admin")
-    } else {
+    
       redirect("/dashboard")
-    }
+    
   }
 
   return (

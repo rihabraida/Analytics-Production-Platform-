@@ -10,9 +10,7 @@ export default async function RootPage() {
 
   if (!session) redirect("/login")
 
-  if (session.user.roleName === "admin") {
-    redirect("/admin")
-  } else {
+  
     redirect("/dashboard")
-  }
+  
 }

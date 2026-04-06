@@ -4,8 +4,8 @@ import { auth } from "@/lib/auth"
 
 export default async function DashboardPage() {
   const session = await auth()
-  const role    = session?.user?.role
-  const name    = session?.user?.username
+  const role    = session?.user?.roleName
+  const name    = session?.user?.firstName
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>

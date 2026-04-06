@@ -63,8 +63,8 @@ export default async function AdminPage() {
               textDecoration: "none",
               transition: "background 0.12s",
             }}
-            onMouseEnter={e => ((e.target as HTMLElement).closest('a')!.style.background = "#f8fafc")}
-            onMouseLeave={e => ((e.target as HTMLElement).closest('a')!.style.background = "#fff")}
+          //  onMouseEnter={e => ((e.target as HTMLElement).closest('a')!.style.background = "#f8fafc")}
+            // onMouseLeave={e => ((e.target as HTMLElement).closest('a')!.style.background = "#fff")}
             >
               <span style={{ fontSize: "24px" }}>{a.icon}</span>
               <span style={{ fontSize: "12px", fontWeight: 500, color: a.color, textAlign: "center" }}>{a.label}</span>

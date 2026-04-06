@@ -43,7 +43,7 @@ export default function LoginPage() {
     const roleName   = session?.user?.roleName  // from roles table
 
     if (roleName === "admin") {
-      router.push("/admin")
+      router.push("/dashboard")  // ← you can have a separate admin dashboard if needed
     } else {
       const callbackUrl = searchParams.get("callbackUrl") || "/dashboard"
       router.push(callbackUrl)

@@ -75,8 +75,7 @@ export default auth((req: any) => {
 
   // ── Already logged in, visiting /login ────────────────────
   if (pathname === "/login") {
-    const dest = roleName === "admin" ? "/admin" : "/dashboard"
-    return NextResponse.redirect(new URL(dest, req.url))
+    return NextResponse.redirect(new URL("/dashboard", req.url))
   }
 
   // ── Non-admin trying to reach /admin ──────────────────────
@@ -86,8 +85,7 @@ export default auth((req: any) => {
 
   // ── Root redirect ─────────────────────────────────────────
   if (pathname === "/") {
-    const dest = roleName === "admin" ? "/admin" : "/dashboard"
-    return NextResponse.redirect(new URL(dest, req.url))
+    return NextResponse.redirect(new URL("/dashboard", req.url))
   }
 
   return NextResponse.next()
