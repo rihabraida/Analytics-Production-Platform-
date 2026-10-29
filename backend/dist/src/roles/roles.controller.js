@@ -14,16 +14,26 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RolesController = void 0;
 const common_1 = require("@nestjs/common");
+const passport_1 = require("@nestjs/passport");
 const roles_service_1 = require("./roles.service");
 const create_role_dto_1 = require("./dto/create-role.dto");
 const update_role_dto_1 = require("./dto/update-role.dto");
+const role_permissions_service_1 = require("./role-permissions.service");
+const roles_decorator_1 = require("../guards/roles/roles.decorator");
+const roles_guard_1 = require("../guards/roles/roles.guard");
 let RolesController = class RolesController {
     rolesService;
-    constructor(rolesService) {
+    rolePermissionsService;
+    constructor(rolesService, rolePermissionsService) {
         this.rolesService = rolesService;
+        this.rolePermissionsService = rolePermissionsService;
     }
-    create(createRoleDto) {
-        return this.rolesService.create(createRoleDto);
+    async create(dto) {
+        const role = await this.rolesService.create(dto);
+        if (dto.permissionIds?.length) {
+            await this.rolePermissionsService.setPermissions(role.id, dto.permissionIds);
+        }
+        return this.rolesService.findAll().then(r => r.find(x => x.id === role.id));
     }
     findAll() {
         return this.rolesService.findAll();
@@ -31,8 +41,12 @@ let RolesController = class RolesController {
     findOne(id) {
         return this.rolesService.findOne(+id);
     }
-    update(id, updateRoleDto) {
-        return this.rolesService.update(+id, updateRoleDto);
+    async update(id, dto) {
+        await this.rolesService.update(+id, dto);
+        if (dto.permissionIds !== undefined) {
+            await this.rolePermissionsService.setPermissions(+id, dto.permissionIds);
+        }
+        return this.rolesService.findAll().then(r => r.find(x => x.id === +id));
     }
     remove(id) {
         return this.rolesService.remove(+id);
@@ -41,10 +55,11 @@ let RolesController = class RolesController {
 exports.RolesController = RolesController;
 __decorate([
     (0, common_1.Post)(),
+    (0, roles_decorator_1.Roles)('admin'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_role_dto_1.CreateRoleDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], RolesController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
@@ -61,14 +76,16 @@ __decorate([
 ], RolesController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
+    (0, roles_decorator_1.Roles)('admin'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, update_role_dto_1.UpdateRoleDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], RolesController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, roles_decorator_1.Roles)('admin'),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
@@ -76,6 +93,8 @@ __decorate([
 ], RolesController.prototype, "remove", null);
 exports.RolesController = RolesController = __decorate([
     (0, common_1.Controller)('roles'),
-    __metadata("design:paramtypes", [roles_service_1.RolesService])
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt'), roles_guard_1.RolesGuard),
+    __metadata("design:paramtypes", [roles_service_1.RolesService,
+        role_permissions_service_1.RolePermissionsService])
 ], RolesController);
 //# sourceMappingURL=roles.controller.js.map

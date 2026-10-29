@@ -93,7 +93,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         try {
           const res = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
+            `${process.env.API_URL}/api/auth/login`,
             {
               method:  "POST",
               headers: { "Content-Type": "application/json" },
@@ -144,6 +144,24 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
     }),
   ],
+
+  events: {
+    // Revoke refresh tokens on the backend whenever the session ends.
+    // Runs for the NextAuth-handled POST /api/auth/signout route.
+    async signOut(message) {
+      const accessToken =
+        "token" in message && message.token ? (message.token.accessToken as string | undefined) : undefined
+      if (!accessToken) return
+      try {
+        await fetch(`${process.env.API_URL}/api/auth/signout`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${accessToken}` },
+        })
+      } catch (err) {
+        console.error("[Auth] Backend signout failed:", err)
+      }
+    },
+  },
 
   callbacks: {
     // Store everything in the JWT cookie

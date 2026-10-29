@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:15
+    container_name: production_platform_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ocp
+      POSTGRES_PASSWORD: ocp_password
+      POSTGRES_DB: production_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:

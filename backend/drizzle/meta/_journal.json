@@ -15,6 +15,69 @@
       "when": 1774942450707,
       "tag": "0001_worried_bloodaxe",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1776630224847,
+      "tag": "0002_natural_peter_quill",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1777153998757,
+      "tag": "0003_gray_mindworm",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1777276641000,
+      "tag": "0004_add_event_user_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1777281224000,
+      "tag": "0005_drop_event_name_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1777459776000,
+      "tag": "0006_add_events_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1778092200579,
+      "tag": "0007_colorful_ego",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1778659200000,
+      "tag": "0008_create_stock_and_shifts",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1779264000000,
+      "tag": "0009_create_quality_and_reagents",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1778749954551,
+      "tag": "0010_nostalgic_pyro",
+      "breakpoints": true
     }
   ]
 }

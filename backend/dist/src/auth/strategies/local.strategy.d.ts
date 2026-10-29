@@ -14,6 +14,8 @@ export declare class LocalStrategy extends LocalStrategy_base {
         lastName: string;
         email: string;
         phoneNumber: string;
+        primarySite: string | null;
+        zone: string | null;
         roleId: number;
         isActive: boolean;
     }>;

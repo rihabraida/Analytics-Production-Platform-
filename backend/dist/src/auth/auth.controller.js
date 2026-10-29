@@ -32,6 +32,9 @@ let AuthController = class AuthController {
     me(req) {
         return req.user;
     }
+    signOut(req) {
+        return this.authService.signOut(req.user.id);
+    }
 };
 exports.AuthController = AuthController;
 __decorate([
@@ -57,6 +60,15 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "me", null);
+__decorate([
+    (0, common_1.Post)('signout'),
+    (0, common_1.HttpCode)(200),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    __param(0, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "signOut", null);
 exports.AuthController = AuthController = __decorate([
     (0, common_1.Controller)('auth'),
     __metadata("design:paramtypes", [auth_service_1.AuthService])

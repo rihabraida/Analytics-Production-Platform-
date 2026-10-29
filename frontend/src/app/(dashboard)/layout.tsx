@@ -31,7 +31,11 @@ export default async function DashboardLayout({
         userName={userName}
         userSite="Main Office"
       />
-      <main style={{ flex: 1, overflow: "auto", minWidth: 0 }}>
+      <main style={{
+        flex: 1, overflow: "auto", minWidth: 0,
+        marginLeft: "var(--sidebar-width, 240px)",
+        transition: "margin-left 0.22s cubic-bezier(0.4, 0, 0.2, 1)",
+      }}>
         {children}
       </main>
     </div>

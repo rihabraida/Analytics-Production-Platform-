@@ -3,6 +3,11 @@ export declare class CreateUserDto {
     lastName: string;
     email: string;
     password: string;
-    phoneNumber: string;
-    roleId: number;
+    phone?: string;
+    phoneNumber?: string;
+    roleName?: string;
+    roleId?: number;
+    permissionIds?: string[];
+    siteId?: string;
+    zoneId?: string;
 }

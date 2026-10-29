@@ -1,4 +1,4 @@
-import { IsEmail, IsOptional, IsString, MinLength } from 'class-validator'
+import { IsArray, IsEmail, IsOptional, IsString, MinLength } from 'class-validator'
 
 export class UpdateUserDto {
   @IsString()
@@ -15,6 +15,10 @@ export class UpdateUserDto {
 
   @IsString()
   @IsOptional()
+  phone?: string
+
+  @IsString()
+  @IsOptional()
   phoneNumber?: string
 
   @IsString()
@@ -23,6 +27,23 @@ export class UpdateUserDto {
   password?: string
 
 
+  @IsString()
+  @IsOptional()
+  roleName?: string
+
+
   @IsOptional()
   roleId?: number
+
+  @IsArray()
+  @IsOptional()
+  permissionIds?: string[]
+
+  @IsString()
+  @IsOptional()
+  siteId?: string
+
+  @IsString()
+  @IsOptional()
+  zoneId?: string
 }

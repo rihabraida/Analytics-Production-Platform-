@@ -14,6 +14,7 @@ const class_validator_1 = require("class-validator");
 class UpdateRoleDto {
     name;
     description;
+    permissionIds;
 }
 exports.UpdateRoleDto = UpdateRoleDto;
 __decorate([
@@ -26,4 +27,9 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateRoleDto.prototype, "description", void 0);
+__decorate([
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], UpdateRoleDto.prototype, "permissionIds", void 0);
 //# sourceMappingURL=update-role.dto.js.map

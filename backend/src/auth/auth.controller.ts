@@ -1,6 +1,7 @@
 import {
   Controller,
   Get,
+  HttpCode,
   Post,
   Body,
   Patch,
@@ -34,5 +35,12 @@ export class AuthController {
   @UseGuards(AuthGuard('jwt'))
   me(@Request() req) {
     return req.user;
+  }
+
+  @Post('signout')
+  @HttpCode(200)
+  @UseGuards(AuthGuard('jwt'))
+  signOut(@Request() req) {
+    return this.authService.signOut(req.user.id);
   }
 }

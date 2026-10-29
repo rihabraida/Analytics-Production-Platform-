@@ -1,4 +1,11 @@
-import { IsEmail, IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
+import {
+  IsArray,
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MinLength,
+} from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
@@ -17,10 +24,30 @@ export class CreateUserDto {
   password: string;
 
   @IsString()
-  @IsNotEmpty()
-  phoneNumber: string;
+  @IsOptional()
+  phone?: string;
+
+  @IsString()
+  @IsOptional()
+  phoneNumber?: string;
+
+  @IsString()
+  @IsOptional()
+  roleName?: string;
 
  
-  @IsNotEmpty()
-  roleId: number;
+  @IsOptional()
+  roleId?: number;
+
+  @IsArray()
+  @IsOptional()
+  permissionIds?: string[];
+
+  @IsString()
+  @IsOptional()
+  siteId?: string;
+
+  @IsString()
+  @IsOptional()
+  zoneId?: string;
 }

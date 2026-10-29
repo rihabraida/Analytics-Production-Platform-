@@ -17,6 +17,7 @@ const local_strategy_1 = require("./strategies/local.strategy");
 const jwt_strategy_1 = require("./strategies/jwt.strategy");
 const users_module_1 = require("../users/users.module");
 const database_module_1 = require("../database/database.module");
+const refresh_token_module_1 = require("../refresh-token/refresh-token.module");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
@@ -26,14 +27,14 @@ exports.AuthModule = AuthModule = __decorate([
             config_1.ConfigModule,
             users_module_1.UsersModule,
             database_module_1.DatabaseModule,
+            refresh_token_module_1.RefreshTokenModule,
             passport_1.PassportModule,
             jwt_1.JwtModule.registerAsync({
                 imports: [config_1.ConfigModule],
                 useFactory: (configService) => ({
-                    secret: configService.get('JWT_SECRET') ??
-                        configService.getOrThrow('AUTH_SECRET'),
+                    secret: configService.getOrThrow('JWT_SECRET'),
                     signOptions: {
-                        expiresIn: '15m',
+                        expiresIn: '8h',
                     },
                 }),
                 inject: [config_1.ConfigService],

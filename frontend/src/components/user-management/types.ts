@@ -30,17 +30,18 @@ export const fullName = (u: Pick<User, "firstName" | "lastName">) =>
 //   GET /api/zones       → ZoneOption[]
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface Permission {
-  id:    string
-  label: string   // "View Reports"
-  group: string   // "Analytics" | "Operations" | "Admin" | "Logbook"
+export interface RoleOption {
+  id: string           // comes as number from DB, coerce to string
+  value: string        // maps to `name` from DB
+  label: string        // same as name, for display
+  description?: string
+  defaultPermissions: string[]  // permission ids as strings
 }
 
-export interface RoleOption {
-  id:                string
-  value:             UserRole
-  label:             string
-  defaultPermissions: string[]   // permission IDs pre-checked when this role is selected
+export interface Permission {
+  id: string
+  action: string       // e.g. "read:users"
+  description?: string
 }
 
 export interface SiteOption {
@@ -94,15 +95,16 @@ export const EMPTY_FORM: NewUserForm = {
 
 // TODO: replace with GET /api/permissions
 export const FALLBACK_PERMISSIONS: Permission[] = [
-  { id: "view_reports",    label: "View Reports",    group: "Analytics"   },
-  { id: "export_data",     label: "Export Data",     group: "Analytics"   },
-  { id: "manage_assets",   label: "Manage Assets",   group: "Operations"  },
-  { id: "view_assets",     label: "View Assets",     group: "Operations"  },
-  { id: "manage_users",    label: "Manage Users",    group: "Admin"       },
-  { id: "view_users",      label: "View Users",      group: "Admin"       },
-  { id: "view_logbook",    label: "View Logbook",    group: "Logbook"     },
-  { id: "write_logbook",   label: "Write Logbook",   group: "Logbook"     },
-  { id: "manage_settings", label: "Manage Settings", group: "Admin"       },
+  { id: "create_user",   action: "create_user",   description: "Create new users" },
+  { id: "edit_user",     action: "edit_user",     description: "Edit existing users" },
+  { id: "delete_user",   action: "delete_user",   description: "Delete users" },
+  { id: "view_users",    action: "view_users",    description: "View user list and details" },
+  { id: "manage_assets", action: "manage_assets", description: "Create/edit/delete assets" },
+  { id: "view_assets",   action: "view_assets",   description: "View asset list and details" },
+  { id: "view_reports",  action: "view_reports",  description: "Access reports and analytics" },
+  { id: "export_data",   action: "export_data",   description: "Export data to CSV/Excel" },
+  { id: "view_logbook",  action: "view_logbook",  description: "View logbook entries" },
+  { id: "write_logbook", action: "write_logbook", description: "Create/edit logbook entries" },
 ]
 
 // TODO: replace with GET /api/roles
@@ -163,3 +165,4 @@ export const ROLE_STYLES: Record<UserRole, { bg: string; text: string; border: s
   OPERATOR: { bg: "#f1f1ef", text: "#555550", border: "#ddddd8" },
   VIEWER:   { bg: "#f8f8f6", text: "#888882", border: "#e8e8e4" },
 }
+export type RoleFormData = { label: string; value: string; description: string; defaultPermissions: string[] }

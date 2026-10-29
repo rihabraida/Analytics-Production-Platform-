@@ -43,6 +43,8 @@ exports.users = (0, pg_core_1.pgTable)('users', {
     lastName: t.text('last_name').notNull(),
     email: t.varchar('email', { length: 255 }).notNull(),
     phoneNumber: t.varchar('phone_number', { length: 20 }).notNull(),
+    primarySite: t.text('primary_site'),
+    zone: t.text('zone'),
     password: t.text('password').notNull(),
     roleId: t.integer('role_id').notNull().references(() => role_schema_1.roles.id),
     isActive: t.boolean('is_active').notNull().default(true),

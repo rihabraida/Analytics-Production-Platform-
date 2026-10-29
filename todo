@@ -1,0 +1,8 @@
+ change scroll down input  and alert pop ups style 
+ change admin adding user form style 
+ login page style (make the login in the max right side and the images take more width )
+ plant style ( keep just the full plant interface +  connect plant with active events + when clicking to an equipment that have a downtime it shows its summary or its assets analytics  page   )
+ add permissions + roles (admin , manager, operator + permissions based on the platform features )
+
+ modify report interface ( for options of section keep just 4 (quality , production events ,time allocation ) : quality result for a day +  production result + reagent comsuption  + some simple chart for analyse + event history for a range of time + a time usage  allocation chart  and area and reason simple  analytics charts + header and footer in each page don t contient empty pages 
+  )

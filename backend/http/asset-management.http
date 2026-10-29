@@ -1,0 +1,254 @@
+@baseUrl = http://localhost:3001/api
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoiYWRtaW5Ab2NwLm1hIiwiaWF0IjoxNzc3MjgyNTg0LCJleHAiOjE3NzcyODM0ODR9.SMk7QUvRRybEgtk-ys0dQ7j3fYYRA9RRi3APFkHgsls
+
+### Login (get JWT token)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@ocp.ma",
+  "password": "Admin123!"
+}
+
+### Copy accessToken from login response and paste into @authToken above
+
+### Create an area
+POST {{baseUrl}}/areas
+Content-Type: application/json
+
+{
+  "name": "Production Floor"
+}
+
+### Create a department
+POST {{baseUrl}}/departments
+Content-Type: application/json
+
+{
+  "name": "Maintenance"
+}
+
+### Create equipment in an area
+# Replace areaId with an existing area id from GET /api/areas
+POST {{baseUrl}}/equipment
+Content-Type: application/json
+
+{
+  "name": "Air Compressor",
+  "areaId": 1
+}
+
+### Seed additional equipment (Area 1 - Production Floor)
+POST {{baseUrl}}/equipment
+Content-Type: application/json
+
+{
+  "name": "Conveyor Belt",
+  "areaId": 1
+}
+
+### Seed additional equipment (Area 1 - Production Floor)
+POST {{baseUrl}}/equipment
+Content-Type: application/json
+
+{
+  "name": "Packaging Machine",
+  "areaId": 1
+}
+
+### Seed additional equipment (Area 2 - Warehouse)
+POST {{baseUrl}}/equipment
+Content-Type: application/json
+
+{
+  "name": "Forklift",
+  "areaId": 2
+}
+
+### Seed additional equipment (Area 2 - Warehouse)
+POST {{baseUrl}}/equipment
+Content-Type: application/json
+
+{
+  "name": "Pallet Wrapper",
+  "areaId": 2
+}
+
+### Seed additional equipment (Area 3 - Office)
+POST {{baseUrl}}/equipment
+Content-Type: application/json
+
+{
+  "name": "HVAC Unit",
+  "areaId": 3
+}
+
+### Clean up existing names if a timestamp suffix was created accidentally
+### Update area name
+PATCH {{baseUrl}}/areas/1
+Content-Type: application/json
+
+{
+  "name": "Production Floor"
+}
+
+### Update area name (2)
+PATCH {{baseUrl}}/areas/2
+Content-Type: application/json
+
+{
+  "name": "Warehouse"
+}
+
+### Update area name (3)
+PATCH {{baseUrl}}/areas/3
+Content-Type: application/json
+
+{
+  "name": "Office"
+}
+
+### Update department name
+PATCH {{baseUrl}}/departments/1
+Content-Type: application/json
+
+{
+  "name": "Maintenance"
+}
+
+### Update department name (2)
+PATCH {{baseUrl}}/departments/2
+Content-Type: application/json
+
+{
+  "name": "Operations"
+}
+
+### Update department name (3)
+PATCH {{baseUrl}}/departments/3
+Content-Type: application/json
+
+{
+  "name": "Quality Control"
+}
+
+### Update equipment name
+PATCH {{baseUrl}}/equipment/1
+Content-Type: application/json
+
+{
+  "name": "Air Compressor",
+  "areaId": 1
+}
+
+### Update equipment name (2)
+PATCH {{baseUrl}}/equipment/2
+Content-Type: application/json
+
+{
+  "name": "Conveyor Belt",
+  "areaId": 1
+}
+
+### Update equipment name (3)
+PATCH {{baseUrl}}/equipment/3
+Content-Type: application/json
+
+{
+  "name": "Packaging Machine",
+  "areaId": 1
+}
+
+### Create events for visualization
+# Replace areaId / departmentId / equipmentId with existing ids from your database.
+# Note: created_by is filled automatically from JWT user in Authorization header.
+
+### Get downtime reason options
+GET {{baseUrl}}/events/options/reasons
+
+### Get time usage options
+GET {{baseUrl}}/events/options/time-usage
+
+### Event 1 - breakdown on a compressor
+POST {{baseUrl}}/events
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "areaId": 1,
+  "departmentId": 1,
+  "equipmentId": 1,
+  "isFullStop": true,
+  "reason": "BREAKDOWN",
+  "timeUsage": "UNPLANNED_DOWNTIME",
+  "from": "2026-04-24T08:15:00.000Z",
+  "to": "2026-04-24T09:05:00.000Z",
+  "description": "Unexpected motor trip on the primary air compressor."
+}
+
+### Event 2 - planned maintenance window
+POST {{baseUrl}}/events
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "areaId": 1,
+  "departmentId": 1,
+  "equipmentId": 1,
+  "isFullStop": false,
+  "reason": "PLANNED_MAINTENANCE",
+  "timeUsage": "PLANNED_DOWNTIME",
+  "from": "2026-04-24T10:00:00.000Z",
+  "to": "2026-04-24T11:30:00.000Z",
+  "description": "Routine inspection and filter replacement."
+}
+
+### Event 3 - waiting on material
+POST {{baseUrl}}/events
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "areaId": 1,
+  "departmentId": 1,
+  "equipmentId": 1,
+  "isFullStop": false,
+  "reason": "WAITING_MATERIAL",
+  "timeUsage": "IDLE",
+  "from": "2026-04-24T13:20:00.000Z",
+  "to": "2026-04-24T14:00:00.000Z",
+  "description": "Line paused while replacement parts were delivered."
+}
+
+### Event 4 - quality issue
+POST {{baseUrl}}/events
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "areaId": 1,
+  "departmentId": 1,
+  "equipmentId": 1,
+  "isFullStop": true,
+  "reason": "QUALITY_ISSUE",
+  "timeUsage": "UNPLANNED_DOWNTIME",
+  "from": "2026-04-25T06:45:00.000Z",
+  "to": "2026-04-25T07:25:00.000Z",
+  "description": "Rejected output detected during startup checks."
+}
+
+### List areas
+GET {{baseUrl}}/areas
+
+### List departments
+GET {{baseUrl}}/departments
+
+### List equipment
+GET {{baseUrl}}/equipment
+
+### List equipment by area
+GET {{baseUrl}}/equipment?areaId=1
+
+### List events
+GET {{baseUrl}}/events

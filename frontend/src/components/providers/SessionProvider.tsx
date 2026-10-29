@@ -1,18 +1,32 @@
 "use client"
 
-// Wraps the app so useSession() works in any client component.
-// We put this in a separate file because layout.tsx is a server
-// component and can't directly use "use client" directives.
+// Wraps the app so useSession() and useQuery() work in any client component.
 
 import { SessionProvider } from "next-auth/react"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { useState } from "react"
+import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog"
 
 export function Providers({ children, session }: {
   children: React.ReactNode
   session: any
 }) {
+  const [queryClient] = useState(() => new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 30_000,
+        refetchOnWindowFocus: false,
+      },
+    },
+  }))
+
   return (
     <SessionProvider session={session}>
-      {children}
+      <QueryClientProvider client={queryClient}>
+        <ConfirmDialogProvider>
+          {children}
+        </ConfirmDialogProvider>
+      </QueryClientProvider>
     </SessionProvider>
   )
 }

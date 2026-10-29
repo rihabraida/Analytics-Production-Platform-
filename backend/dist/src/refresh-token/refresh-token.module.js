@@ -8,13 +8,16 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RefreshTokenModule = void 0;
 const common_1 = require("@nestjs/common");
+const database_module_1 = require("../database/database.module");
 const refresh_token_service_1 = require("./refresh-token.service");
 let RefreshTokenModule = class RefreshTokenModule {
 };
 exports.RefreshTokenModule = RefreshTokenModule;
 exports.RefreshTokenModule = RefreshTokenModule = __decorate([
     (0, common_1.Module)({
+        imports: [database_module_1.DatabaseModule],
         providers: [refresh_token_service_1.RefreshTokenService],
+        exports: [refresh_token_service_1.RefreshTokenService],
     })
 ], RefreshTokenModule);
 //# sourceMappingURL=refresh-token.module.js.map

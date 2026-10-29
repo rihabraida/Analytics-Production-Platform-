@@ -10,13 +10,16 @@ exports.RolesModule = void 0;
 const common_1 = require("@nestjs/common");
 const roles_service_1 = require("./roles.service");
 const roles_controller_1 = require("./roles.controller");
+const database_module_1 = require("../database/database.module");
+const role_permissions_service_1 = require("./role-permissions.service");
 let RolesModule = class RolesModule {
 };
 exports.RolesModule = RolesModule;
 exports.RolesModule = RolesModule = __decorate([
     (0, common_1.Module)({
+        imports: [database_module_1.DatabaseModule],
         controllers: [roles_controller_1.RolesController],
-        providers: [roles_service_1.RolesService],
+        providers: [roles_service_1.RolesService, role_permissions_service_1.RolePermissionsService],
     })
 ], RolesModule);
 //# sourceMappingURL=roles.module.js.map

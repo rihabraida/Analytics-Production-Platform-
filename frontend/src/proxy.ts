@@ -60,10 +60,16 @@
 import { auth } from "@/lib/auth"
 import { NextResponse } from "next/server"
 
+// Print route — Puppeteer renders this without a session, so the auth gate
+// must let it through. Token in `?t=` is verified inside the page itself.
+const PRINT_ROUTE = /^\/reports\/[^/]+\/print(?:\/|$)/
+
 export default auth((req: any) => {
   const { pathname } = req.nextUrl
   const session      = req.auth
   const roleName     = session?.user?.roleName  // "admin" | "operator" | etc.
+
+  if (PRINT_ROUTE.test(pathname)) return NextResponse.next()
 
   // ── Not logged in ─────────────────────────────────────────
   if (!session) {
@@ -79,7 +85,7 @@ export default auth((req: any) => {
   }
 
   // ── Non-admin trying to reach /admin ──────────────────────
-  if (pathname.startsWith("/admin") && roleName !== "admin") {
+  if (pathname.startsWith("/admin") && roleName?.toLowerCase?.() !== "admin") {
     return NextResponse.redirect(new URL("/dashboard", req.url))
   }
 
@@ -91,6 +97,12 @@ export default auth((req: any) => {
   return NextResponse.next()
 })
 
+// Exclude all /api routes — route handlers do their own session checks via
+// auth(). Letting middleware redirect /api/* to /login HTML breaks fetch()
+// flows (consumers expect JSON, not the login page). The trailing
+// `.*\\..*` rule excludes any path containing a dot (i.e. static assets
+// served from /public like /ocp/ocp-logo.svg) so the unauthenticated
+// /login page can load its own images.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/auth).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/|.*\\..*).*)"],
 }

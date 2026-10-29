@@ -8,21 +8,25 @@ import { LocalStrategy } from './strategies/local.strategy'
 import { JwtStrategy } from './strategies/jwt.strategy'
 import { UsersModule } from '../users/users.module'
 import { DatabaseModule } from '../database/database.module'
+import { RefreshTokenModule } from '../refresh-token/refresh-token.module'
 
 @Module({
   imports: [
     ConfigModule,
     UsersModule,
     DatabaseModule,
+    RefreshTokenModule,
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService): JwtModuleOptions => ({
-        secret:
-          configService.get<string>('JWT_SECRET') ??
-          configService.getOrThrow<string>('AUTH_SECRET'),
+        secret: configService.getOrThrow<string>('JWT_SECRET'),
+        // Match the NextAuth session lifetime (8h = one shift) so the cookie's
+        // accessToken doesn't expire before the session does. The refresh-token
+        // module is the proper fix; until that's wired into the frontend, lifetimes
+        // must agree or every guarded API call after 15min returns 401.
         signOptions: {
-          expiresIn: '15m' as any,  
+          expiresIn: '8h' as any,
         },
       }),
       inject: [ConfigService],

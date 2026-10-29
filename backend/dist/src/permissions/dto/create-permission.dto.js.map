@@ -1,1 +1,1 @@
-{"version":3,"file":"create-permission.dto.js","sourceRoot":"","sources":["../../../../src/permissions/dto/create-permission.dto.ts"],"names":[],"mappings":";;;AAAA,MAAa,mBAAmB;CAAG;AAAnC,kDAAmC"}
+{"version":3,"file":"create-permission.dto.js","sourceRoot":"","sources":["../../../../src/permissions/dto/create-permission.dto.ts"],"names":[],"mappings":";;;;;;;;;;;;AAAA,qDAAkE;AAElE,MAAa,mBAAmB;IAG5B,MAAM,CAAS;IAIf,WAAW,CAAS;CACvB;AARD,kDAQC;AALG;IAFC,IAAA,0BAAQ,GAAE;IACV,IAAA,4BAAU,GAAE;;mDACE;AAIf;IAFC,IAAA,0BAAQ,GAAE;IACV,IAAA,4BAAU,GAAE;;wDACO"}

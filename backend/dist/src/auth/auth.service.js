@@ -18,19 +18,39 @@ const jwt_1 = require("@nestjs/jwt");
 const users_service_1 = require("../users/users.service");
 const schema_1 = require("../database/schema");
 const drizzle_orm_1 = require("drizzle-orm");
+const refresh_token_service_1 = require("../refresh-token/refresh-token.service");
+const SITE_LABELS = {
+    jorf: 'Jorf Lasfar',
+    khouribga: 'Khouribga',
+    benguerir: 'Benguerir',
+    safi: 'Safi',
+};
+const ZONE_LABELS = {
+    global: 'Global',
+    flotation: 'Flotation',
+    milling: 'Milling',
+    logistics: 'Logistics',
+};
+const SITE_IDS = Object.fromEntries(Object.entries(SITE_LABELS).map(([id, label]) => [label.toLowerCase(), id]));
+const ZONE_IDS = Object.fromEntries(Object.entries(ZONE_LABELS).map(([id, label]) => [label.toLowerCase(), id]));
 let AuthService = class AuthService {
     usersService;
     jwtService;
+    refreshTokenService;
     db;
-    constructor(usersService, jwtService, db) {
+    constructor(usersService, jwtService, refreshTokenService, db) {
         this.usersService = usersService;
         this.jwtService = jwtService;
+        this.refreshTokenService = refreshTokenService;
         this.db = db;
+    }
+    async signOut(userId) {
+        const revoked = await this.refreshTokenService.revokeAllForUser(userId);
+        return { ok: true, revoked };
     }
     async register(dto) {
         const user = await this.usersService.create(dto);
-        const { password: _, ...result } = user;
-        return result;
+        return user;
     }
     async login(user) {
         const payload = {
@@ -42,6 +62,12 @@ let AuthService = class AuthService {
             .from(schema_1.roles)
             .where((0, drizzle_orm_1.eq)(schema_1.roles.id, user.roleId))
             .limit(1);
+        const permRows = await this.db
+            .select({ action: schema_1.permissions.action })
+            .from(schema_1.rolePermissions)
+            .innerJoin(schema_1.permissions, (0, drizzle_orm_1.eq)(schema_1.permissions.id, schema_1.rolePermissions.permissionId))
+            .where((0, drizzle_orm_1.eq)(schema_1.rolePermissions.roleId, user.roleId));
+        const permissionActions = permRows.map((p) => p.action);
         return {
             accessToken: this.jwtService.sign(payload),
             user: {
@@ -49,9 +75,17 @@ let AuthService = class AuthService {
                 firstName: user.firstName,
                 lastName: user.lastName,
                 email: user.email,
+                phone: user.phoneNumber,
                 phoneNumber: user.phoneNumber,
                 roleId: user.roleId,
-                roleName: roleRow?.name ?? 'operator',
+                role: (roleRow?.name ?? 'operator').toUpperCase(),
+                roleName: (roleRow?.name ?? 'operator').toUpperCase(),
+                primarySite: user.primarySite ?? '',
+                zone: user.zone ?? '',
+                siteId: SITE_IDS[(user.primarySite ?? '').toLowerCase()] ?? (user.primarySite ?? ''),
+                zoneId: ZONE_IDS[(user.zone ?? '').toLowerCase()] ?? (user.zone ?? ''),
+                permissions: permissionActions,
+                permissionIds: permissionActions,
                 isActive: user.isActive,
                 createdAt: user.createdAt,
                 updatedAt: user.updatedAt,
@@ -62,8 +96,9 @@ let AuthService = class AuthService {
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
-    __param(2, (0, common_1.Inject)('DATABASE_CONNECTION')),
+    __param(3, (0, common_1.Inject)('DATABASE_CONNECTION')),
     __metadata("design:paramtypes", [users_service_1.UsersService,
-        jwt_1.JwtService, Object])
+        jwt_1.JwtService,
+        refresh_token_service_1.RefreshTokenService, Object])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

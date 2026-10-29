@@ -10,13 +10,14 @@ exports.DatabaseModule = void 0;
 const common_1 = require("@nestjs/common");
 const drizzle_provider_1 = require("./drizzle.provider");
 const config_1 = require("@nestjs/config");
+const seed_service_1 = require("./seed.service");
 let DatabaseModule = class DatabaseModule {
 };
 exports.DatabaseModule = DatabaseModule;
 exports.DatabaseModule = DatabaseModule = __decorate([
     (0, common_1.Module)({
         imports: [config_1.ConfigModule],
-        providers: [drizzle_provider_1.DrizzleProvider],
+        providers: [drizzle_provider_1.DrizzleProvider, seed_service_1.SeedService],
         exports: [drizzle_provider_1.DrizzleProvider],
     })
 ], DatabaseModule);

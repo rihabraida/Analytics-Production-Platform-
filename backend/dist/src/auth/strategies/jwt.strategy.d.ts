@@ -19,6 +19,8 @@ export declare class JwtStrategy extends JwtStrategy_base {
         lastName: string;
         email: string;
         phoneNumber: string;
+        primarySite: string | null;
+        zone: string | null;
         roleId: number;
         isActive: boolean;
     }>;
